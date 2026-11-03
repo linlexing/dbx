@@ -2,6 +2,7 @@ package ddb
 
 import (
 	"database/sql"
+	"database/sql/driver"
 	"fmt"
 
 	"github.com/sirupsen/logrus"
@@ -37,6 +38,15 @@ func RunAtTx(db TxDB, callback func(Txer) error) (err error) {
 	}
 	finish = true
 	return
+}
+func OpenConn(driverName, cnt string, conn driver.Connector) (TxDB, error) {
+	rev := &db{
+		driverName:    driverName,
+		connectString: cnt,
+		connector:     conn,
+	}
+	err := rev.connect()
+	return rev, err
 }
 
 // Openx 打开一个数据库连接，返回一个包装过的DB对象，其能返回DriverName

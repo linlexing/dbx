@@ -18,6 +18,7 @@ type TxDB = common.TxDB
 type Tx = common.Tx
 type DB = common.DB
 type db struct {
+	connector       driver.Connector
 	db              *sql.DB
 	driverName      string
 	connectString   string
@@ -283,6 +284,10 @@ func (d *db) ResetConnect() error {
 
 }
 func (d *db) connect() (err error) {
+	if d.connector != nil {
+		d.db = sql.OpenDB(d.connector)
+		return nil
+	}
 	d.db, err = sql.Open(d.driverName, d.connectString)
 	return
 }
