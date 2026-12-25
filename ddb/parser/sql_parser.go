@@ -1,4 +1,4 @@
-// Code generated from Sql.g4 by ANTLR 4.12.0. DO NOT EDIT.
+// Code generated from Sql.g4 by ANTLR 4.13.2. DO NOT EDIT.
 
 package parser // Sql
 
@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/antlr/antlr4/runtime/Go/antlr/v4"
+	"github.com/antlr4-go/antlr/v4"
 )
 
 // Suppress unused import errors
@@ -19,25 +19,25 @@ type SqlParser struct {
 	*antlr.BaseParser
 }
 
-var sqlParserStaticData struct {
+var SqlParserStaticData struct {
 	once                   sync.Once
 	serializedATN          []int32
-	literalNames           []string
-	symbolicNames          []string
-	ruleNames              []string
-	predictionContextCache *antlr.PredictionContextCache
+	LiteralNames           []string
+	SymbolicNames          []string
+	RuleNames              []string
+	PredictionContextCache *antlr.PredictionContextCache
 	atn                    *antlr.ATN
 	decisionToDFA          []*antlr.DFA
 }
 
 func sqlParserInit() {
-	staticData := &sqlParserStaticData
-	staticData.literalNames = []string{
+	staticData := &SqlParserStaticData
+	staticData.LiteralNames = []string{
 		"", "'*'", "','", "'/'", "'+'", "'-'", "'||'", "'('", "')'", "'='",
 		"'>'", "'<'", "'>='", "'<='", "'<>'", "'~'", "'!~'", "'?[]'", "'!?[]'",
 		"'?>[]'", "'!?>[]'", "'<?[]'", "'!<?[]'",
 	}
-	staticData.symbolicNames = []string{
+	staticData.SymbolicNames = []string{
 		"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
 		"", "", "", "", "", "", "AS", "SELECT", "FROM", "MAX", "SUM", "AVG",
 		"MIN", "COUNT", "DISTINCT", "WHERE", "GROUP", "BY", "ORDER", "NULLS",
@@ -47,7 +47,7 @@ func sqlParserInit() {
 		"ELSE", "END", "DECIMAL_LITERAL", "FLOAT_LITERAL", "ID", "TEXT_STRING",
 		"TEXT_ALIAS", "BIND_VARIABLE", "COMMENT", "WS",
 	}
-	staticData.ruleNames = []string{
+	staticData.RuleNames = []string{
 		"columnName", "tableName", "typeName", "functionName", "alias", "join",
 		"union", "decimalLiteral", "textLiteral", "bind_variables", "selectStatement",
 		"selectElements", "selectElement", "expr", "value", "functionCall",
@@ -56,7 +56,7 @@ func sqlParserInit() {
 		"groupByClause", "groupByItem", "havingClause", "orderByClause", "orderByExpression",
 		"limitClause",
 	}
-	staticData.predictionContextCache = antlr.NewPredictionContextCache()
+	staticData.PredictionContextCache = antlr.NewPredictionContextCache()
 	staticData.serializedATN = []int32{
 		4, 1, 73, 425, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7,
 		4, 2, 5, 7, 5, 2, 6, 7, 6, 2, 7, 7, 7, 2, 8, 7, 8, 2, 9, 7, 9, 2, 10, 7,
@@ -267,7 +267,7 @@ func sqlParserInit() {
 // NewSqlParser(). You can call this function if you wish to initialize the static state ahead
 // of time.
 func SqlParserInit() {
-	staticData := &sqlParserStaticData
+	staticData := &SqlParserStaticData
 	staticData.once.Do(sqlParserInit)
 }
 
@@ -276,11 +276,11 @@ func NewSqlParser(input antlr.TokenStream) *SqlParser {
 	SqlParserInit()
 	this := new(SqlParser)
 	this.BaseParser = antlr.NewBaseParser(input)
-	staticData := &sqlParserStaticData
-	this.Interpreter = antlr.NewParserATNSimulator(this, staticData.atn, staticData.decisionToDFA, staticData.predictionContextCache)
-	this.RuleNames = staticData.ruleNames
-	this.LiteralNames = staticData.literalNames
-	this.SymbolicNames = staticData.symbolicNames
+	staticData := &SqlParserStaticData
+	this.Interpreter = antlr.NewParserATNSimulator(this, staticData.atn, staticData.decisionToDFA, staticData.PredictionContextCache)
+	this.RuleNames = staticData.RuleNames
+	this.LiteralNames = staticData.LiteralNames
+	this.SymbolicNames = staticData.SymbolicNames
 	this.GrammarFileName = "Sql.g4"
 
 	return this
@@ -420,16 +420,21 @@ type IColumnNameContext interface {
 }
 
 type ColumnNameContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 	star   antlr.Token
 }
 
 func NewEmptyColumnNameContext() *ColumnNameContext {
 	var p = new(ColumnNameContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_columnName
 	return p
+}
+
+func InitEmptyColumnNameContext(p *ColumnNameContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_columnName
 }
 
 func (*ColumnNameContext) IsColumnNameContext() {}
@@ -437,7 +442,7 @@ func (*ColumnNameContext) IsColumnNameContext() {}
 func NewColumnNameContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *ColumnNameContext {
 	var p = new(ColumnNameContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_columnName
@@ -486,31 +491,14 @@ func (s *ColumnNameContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 }
 
 func (p *SqlParser) ColumnName() (localctx IColumnNameContext) {
-	this := p
-	_ = this
-
 	localctx = NewColumnNameContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 0, SqlParserRULE_columnName)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	p.SetState(64)
 	p.GetErrorHandler().Sync(p)
+	if p.HasError() {
+		goto errorExit
+	}
 
 	switch p.GetTokenStream().LA(1) {
 	case SqlParserT__0:
@@ -520,19 +508,38 @@ func (p *SqlParser) ColumnName() (localctx IColumnNameContext) {
 			var _m = p.Match(SqlParserT__0)
 
 			localctx.(*ColumnNameContext).star = _m
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case SqlParserID:
 		{
 			p.SetState(63)
 			p.Match(SqlParserID)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	default:
-		panic(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		p.SetError(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		goto errorExit
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ITableNameContext is an interface to support dynamic dispatch.
@@ -550,15 +557,20 @@ type ITableNameContext interface {
 }
 
 type TableNameContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyTableNameContext() *TableNameContext {
 	var p = new(TableNameContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_tableName
 	return p
+}
+
+func InitEmptyTableNameContext(p *TableNameContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_tableName
 }
 
 func (*TableNameContext) IsTableNameContext() {}
@@ -566,7 +578,7 @@ func (*TableNameContext) IsTableNameContext() {}
 func NewTableNameContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *TableNameContext {
 	var p = new(TableNameContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_tableName
@@ -611,35 +623,29 @@ func (s *TableNameContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 }
 
 func (p *SqlParser) TableName() (localctx ITableNameContext) {
-	this := p
-	_ = this
-
 	localctx = NewTableNameContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 2, SqlParserRULE_tableName)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(66)
 		p.Match(SqlParserID)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ITypeNameContext is an interface to support dynamic dispatch.
@@ -657,15 +663,20 @@ type ITypeNameContext interface {
 }
 
 type TypeNameContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyTypeNameContext() *TypeNameContext {
 	var p = new(TypeNameContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_typeName
 	return p
+}
+
+func InitEmptyTypeNameContext(p *TypeNameContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_typeName
 }
 
 func (*TypeNameContext) IsTypeNameContext() {}
@@ -673,7 +684,7 @@ func (*TypeNameContext) IsTypeNameContext() {}
 func NewTypeNameContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *TypeNameContext {
 	var p = new(TypeNameContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_typeName
@@ -718,35 +729,29 @@ func (s *TypeNameContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 }
 
 func (p *SqlParser) TypeName() (localctx ITypeNameContext) {
-	this := p
-	_ = this
-
 	localctx = NewTypeNameContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 4, SqlParserRULE_typeName)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(68)
 		p.Match(SqlParserID)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IFunctionNameContext is an interface to support dynamic dispatch.
@@ -764,15 +769,20 @@ type IFunctionNameContext interface {
 }
 
 type FunctionNameContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyFunctionNameContext() *FunctionNameContext {
 	var p = new(FunctionNameContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_functionName
 	return p
+}
+
+func InitEmptyFunctionNameContext(p *FunctionNameContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_functionName
 }
 
 func (*FunctionNameContext) IsFunctionNameContext() {}
@@ -780,7 +790,7 @@ func (*FunctionNameContext) IsFunctionNameContext() {}
 func NewFunctionNameContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *FunctionNameContext {
 	var p = new(FunctionNameContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_functionName
@@ -825,35 +835,29 @@ func (s *FunctionNameContext) Accept(visitor antlr.ParseTreeVisitor) interface{}
 }
 
 func (p *SqlParser) FunctionName() (localctx IFunctionNameContext) {
-	this := p
-	_ = this
-
 	localctx = NewFunctionNameContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 6, SqlParserRULE_functionName)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(70)
 		p.Match(SqlParserID)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IAliasContext is an interface to support dynamic dispatch.
@@ -872,15 +876,20 @@ type IAliasContext interface {
 }
 
 type AliasContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyAliasContext() *AliasContext {
 	var p = new(AliasContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_alias
 	return p
+}
+
+func InitEmptyAliasContext(p *AliasContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_alias
 }
 
 func (*AliasContext) IsAliasContext() {}
@@ -888,7 +897,7 @@ func (*AliasContext) IsAliasContext() {}
 func NewAliasContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *AliasContext {
 	var p = new(AliasContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_alias
@@ -937,28 +946,9 @@ func (s *AliasContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 }
 
 func (p *SqlParser) Alias() (localctx IAliasContext) {
-	this := p
-	_ = this
-
 	localctx = NewAliasContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 8, SqlParserRULE_alias)
 	var _la int
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
 
 	p.EnterOuterAlt(localctx, 1)
 	{
@@ -973,7 +963,17 @@ func (p *SqlParser) Alias() (localctx IAliasContext) {
 		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IJoinContext is an interface to support dynamic dispatch.
@@ -994,15 +994,20 @@ type IJoinContext interface {
 }
 
 type JoinContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyJoinContext() *JoinContext {
 	var p = new(JoinContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_join
 	return p
+}
+
+func InitEmptyJoinContext(p *JoinContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_join
 }
 
 func (*JoinContext) IsJoinContext() {}
@@ -1010,7 +1015,7 @@ func (*JoinContext) IsJoinContext() {}
 func NewJoinContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *JoinContext {
 	var p = new(JoinContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_join
@@ -1067,28 +1072,9 @@ func (s *JoinContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 }
 
 func (p *SqlParser) Join() (localctx IJoinContext) {
-	this := p
-	_ = this
-
 	localctx = NewJoinContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 10, SqlParserRULE_join)
 	var _la int
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
 
 	p.EnterOuterAlt(localctx, 1)
 	{
@@ -1105,9 +1091,23 @@ func (p *SqlParser) Join() (localctx IJoinContext) {
 	{
 		p.SetState(75)
 		p.Match(SqlParserJOIN)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IUnionContext is an interface to support dynamic dispatch.
@@ -1126,15 +1126,20 @@ type IUnionContext interface {
 }
 
 type UnionContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyUnionContext() *UnionContext {
 	var p = new(UnionContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_union
 	return p
+}
+
+func InitEmptyUnionContext(p *UnionContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_union
 }
 
 func (*UnionContext) IsUnionContext() {}
@@ -1142,7 +1147,7 @@ func (*UnionContext) IsUnionContext() {}
 func NewUnionContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *UnionContext {
 	var p = new(UnionContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_union
@@ -1191,47 +1196,49 @@ func (s *UnionContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 }
 
 func (p *SqlParser) Union() (localctx IUnionContext) {
-	this := p
-	_ = this
-
 	localctx = NewUnionContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 12, SqlParserRULE_union)
 	var _la int
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
 
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(77)
 		p.Match(SqlParserUNION)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	p.SetState(79)
 	p.GetErrorHandler().Sync(p)
+	if p.HasError() {
+		goto errorExit
+	}
 	_la = p.GetTokenStream().LA(1)
 
 	if _la == SqlParserALL {
 		{
 			p.SetState(78)
 			p.Match(SqlParserALL)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IDecimalLiteralContext is an interface to support dynamic dispatch.
@@ -1249,15 +1256,20 @@ type IDecimalLiteralContext interface {
 }
 
 type DecimalLiteralContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyDecimalLiteralContext() *DecimalLiteralContext {
 	var p = new(DecimalLiteralContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_decimalLiteral
 	return p
+}
+
+func InitEmptyDecimalLiteralContext(p *DecimalLiteralContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_decimalLiteral
 }
 
 func (*DecimalLiteralContext) IsDecimalLiteralContext() {}
@@ -1265,7 +1277,7 @@ func (*DecimalLiteralContext) IsDecimalLiteralContext() {}
 func NewDecimalLiteralContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *DecimalLiteralContext {
 	var p = new(DecimalLiteralContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_decimalLiteral
@@ -1310,35 +1322,29 @@ func (s *DecimalLiteralContext) Accept(visitor antlr.ParseTreeVisitor) interface
 }
 
 func (p *SqlParser) DecimalLiteral() (localctx IDecimalLiteralContext) {
-	this := p
-	_ = this
-
 	localctx = NewDecimalLiteralContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 14, SqlParserRULE_decimalLiteral)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(81)
 		p.Match(SqlParserDECIMAL_LITERAL)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ITextLiteralContext is an interface to support dynamic dispatch.
@@ -1356,15 +1362,20 @@ type ITextLiteralContext interface {
 }
 
 type TextLiteralContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyTextLiteralContext() *TextLiteralContext {
 	var p = new(TextLiteralContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_textLiteral
 	return p
+}
+
+func InitEmptyTextLiteralContext(p *TextLiteralContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_textLiteral
 }
 
 func (*TextLiteralContext) IsTextLiteralContext() {}
@@ -1372,7 +1383,7 @@ func (*TextLiteralContext) IsTextLiteralContext() {}
 func NewTextLiteralContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *TextLiteralContext {
 	var p = new(TextLiteralContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_textLiteral
@@ -1417,35 +1428,29 @@ func (s *TextLiteralContext) Accept(visitor antlr.ParseTreeVisitor) interface{} 
 }
 
 func (p *SqlParser) TextLiteral() (localctx ITextLiteralContext) {
-	this := p
-	_ = this
-
 	localctx = NewTextLiteralContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 16, SqlParserRULE_textLiteral)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(83)
 		p.Match(SqlParserTEXT_STRING)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IBind_variablesContext is an interface to support dynamic dispatch.
@@ -1463,15 +1468,20 @@ type IBind_variablesContext interface {
 }
 
 type Bind_variablesContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyBind_variablesContext() *Bind_variablesContext {
 	var p = new(Bind_variablesContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_bind_variables
 	return p
+}
+
+func InitEmptyBind_variablesContext(p *Bind_variablesContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_bind_variables
 }
 
 func (*Bind_variablesContext) IsBind_variablesContext() {}
@@ -1479,7 +1489,7 @@ func (*Bind_variablesContext) IsBind_variablesContext() {}
 func NewBind_variablesContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *Bind_variablesContext {
 	var p = new(Bind_variablesContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_bind_variables
@@ -1524,35 +1534,29 @@ func (s *Bind_variablesContext) Accept(visitor antlr.ParseTreeVisitor) interface
 }
 
 func (p *SqlParser) Bind_variables() (localctx IBind_variablesContext) {
-	this := p
-	_ = this
-
 	localctx = NewBind_variablesContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 18, SqlParserRULE_bind_variables)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(85)
 		p.Match(SqlParserBIND_VARIABLE)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ISelectStatementContext is an interface to support dynamic dispatch.
@@ -1582,15 +1586,20 @@ type ISelectStatementContext interface {
 }
 
 type SelectStatementContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptySelectStatementContext() *SelectStatementContext {
 	var p = new(SelectStatementContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_selectStatement
 	return p
+}
+
+func InitEmptySelectStatementContext(p *SelectStatementContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_selectStatement
 }
 
 func (*SelectStatementContext) IsSelectStatementContext() {}
@@ -1598,7 +1607,7 @@ func (*SelectStatementContext) IsSelectStatementContext() {}
 func NewSelectStatementContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *SelectStatementContext {
 	var p = new(SelectStatementContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_selectStatement
@@ -1836,39 +1845,24 @@ func (p *SqlParser) SelectStatement() (localctx ISelectStatementContext) {
 }
 
 func (p *SqlParser) selectStatement(_p int) (localctx ISelectStatementContext) {
-	this := p
-	_ = this
-
 	var _parentctx antlr.ParserRuleContext = p.GetParserRuleContext()
+
 	_parentState := p.GetState()
 	localctx = NewSelectStatementContext(p, p.GetParserRuleContext(), _parentState)
 	var _prevctx ISelectStatementContext = localctx
 	var _ antlr.ParserRuleContext = _prevctx // TODO: To prevent unused variable warning.
 	_startState := 20
 	p.EnterRecursionRule(localctx, 20, SqlParserRULE_selectStatement, _p)
-
-	defer func() {
-		p.UnrollRecursionContexts(_parentctx)
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(88)
 		p.Match(SqlParserSELECT)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	{
 		p.SetState(89)
@@ -1877,6 +1871,10 @@ func (p *SqlParser) selectStatement(_p int) (localctx ISelectStatementContext) {
 	{
 		p.SetState(90)
 		p.Match(SqlParserFROM)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	{
 		p.SetState(91)
@@ -1889,59 +1887,74 @@ func (p *SqlParser) selectStatement(_p int) (localctx ISelectStatementContext) {
 	p.SetState(94)
 	p.GetErrorHandler().Sync(p)
 
-	if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 2, p.GetParserRuleContext()) == 1 {
+	if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 2, p.GetParserRuleContext()) == 1 {
 		{
 			p.SetState(93)
 			p.WhereClause()
 		}
 
+	} else if p.HasError() { // JIM
+		goto errorExit
 	}
 	p.SetState(97)
 	p.GetErrorHandler().Sync(p)
 
-	if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 3, p.GetParserRuleContext()) == 1 {
+	if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 3, p.GetParserRuleContext()) == 1 {
 		{
 			p.SetState(96)
 			p.GroupByClause()
 		}
 
+	} else if p.HasError() { // JIM
+		goto errorExit
 	}
 	p.SetState(100)
 	p.GetErrorHandler().Sync(p)
 
-	if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 4, p.GetParserRuleContext()) == 1 {
+	if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 4, p.GetParserRuleContext()) == 1 {
 		{
 			p.SetState(99)
 			p.HavingClause()
 		}
 
+	} else if p.HasError() { // JIM
+		goto errorExit
 	}
 	p.SetState(103)
 	p.GetErrorHandler().Sync(p)
 
-	if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 5, p.GetParserRuleContext()) == 1 {
+	if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 5, p.GetParserRuleContext()) == 1 {
 		{
 			p.SetState(102)
 			p.OrderByClause()
 		}
 
+	} else if p.HasError() { // JIM
+		goto errorExit
 	}
 	p.SetState(106)
 	p.GetErrorHandler().Sync(p)
 
-	if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 6, p.GetParserRuleContext()) == 1 {
+	if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 6, p.GetParserRuleContext()) == 1 {
 		{
 			p.SetState(105)
 			p.LimitClause()
 		}
 
+	} else if p.HasError() { // JIM
+		goto errorExit
 	}
 
 	p.GetParserRuleContext().SetStop(p.GetTokenStream().LT(-1))
 	p.SetState(114)
 	p.GetErrorHandler().Sync(p)
-	_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 7, p.GetParserRuleContext())
-
+	if p.HasError() {
+		goto errorExit
+	}
+	_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 7, p.GetParserRuleContext())
+	if p.HasError() {
+		goto errorExit
+	}
 	for _alt != 2 && _alt != antlr.ATNInvalidAltNumber {
 		if _alt == 1 {
 			if p.GetParseListeners() != nil {
@@ -1953,7 +1966,8 @@ func (p *SqlParser) selectStatement(_p int) (localctx ISelectStatementContext) {
 			p.SetState(108)
 
 			if !(p.Precpred(p.GetParserRuleContext(), 1)) {
-				panic(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 1)", ""))
+				p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 1)", ""))
+				goto errorExit
 			}
 			{
 				p.SetState(109)
@@ -1967,10 +1981,26 @@ func (p *SqlParser) selectStatement(_p int) (localctx ISelectStatementContext) {
 		}
 		p.SetState(116)
 		p.GetErrorHandler().Sync(p)
-		_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 7, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
+		_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 7, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.UnrollRecursionContexts(_parentctx)
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ISelectElementsContext is an interface to support dynamic dispatch.
@@ -1989,15 +2019,20 @@ type ISelectElementsContext interface {
 }
 
 type SelectElementsContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptySelectElementsContext() *SelectElementsContext {
 	var p = new(SelectElementsContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_selectElements
 	return p
+}
+
+func InitEmptySelectElementsContext(p *SelectElementsContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_selectElements
 }
 
 func (*SelectElementsContext) IsSelectElementsContext() {}
@@ -2005,7 +2040,7 @@ func (*SelectElementsContext) IsSelectElementsContext() {}
 func NewSelectElementsContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *SelectElementsContext {
 	var p = new(SelectElementsContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_selectElements
@@ -2087,28 +2122,9 @@ func (s *SelectElementsContext) Accept(visitor antlr.ParseTreeVisitor) interface
 }
 
 func (p *SqlParser) SelectElements() (localctx ISelectElementsContext) {
-	this := p
-	_ = this
-
 	localctx = NewSelectElementsContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 22, SqlParserRULE_selectElements)
 	var _la int
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
 
 	p.EnterOuterAlt(localctx, 1)
 	{
@@ -2118,12 +2134,19 @@ func (p *SqlParser) SelectElements() (localctx ISelectElementsContext) {
 
 	p.SetState(122)
 	p.GetErrorHandler().Sync(p)
+	if p.HasError() {
+		goto errorExit
+	}
 	_la = p.GetTokenStream().LA(1)
 
 	for _la == SqlParserT__1 {
 		{
 			p.SetState(118)
 			p.Match(SqlParserT__1)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(119)
@@ -2132,10 +2155,23 @@ func (p *SqlParser) SelectElements() (localctx ISelectElementsContext) {
 
 		p.SetState(124)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ISelectElementContext is an interface to support dynamic dispatch.
@@ -2155,15 +2191,20 @@ type ISelectElementContext interface {
 }
 
 type SelectElementContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptySelectElementContext() *SelectElementContext {
 	var p = new(SelectElementContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_selectElement
 	return p
+}
+
+func InitEmptySelectElementContext(p *SelectElementContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_selectElement
 }
 
 func (*SelectElementContext) IsSelectElementContext() {}
@@ -2171,7 +2212,7 @@ func (*SelectElementContext) IsSelectElementContext() {}
 func NewSelectElementContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *SelectElementContext {
 	var p = new(SelectElementContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_selectElement
@@ -2248,28 +2289,9 @@ func (s *SelectElementContext) Accept(visitor antlr.ParseTreeVisitor) interface{
 }
 
 func (p *SqlParser) SelectElement() (localctx ISelectElementContext) {
-	this := p
-	_ = this
-
 	localctx = NewSelectElementContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 24, SqlParserRULE_selectElement)
 	var _la int
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
 
 	p.EnterOuterAlt(localctx, 1)
 	{
@@ -2278,17 +2300,27 @@ func (p *SqlParser) SelectElement() (localctx ISelectElementContext) {
 	}
 	p.SetState(130)
 	p.GetErrorHandler().Sync(p)
+	if p.HasError() {
+		goto errorExit
+	}
 	_la = p.GetTokenStream().LA(1)
 
 	if (int64((_la-23)) & ^0x3f) == 0 && ((int64(1)<<(_la-23))&175921860444161) != 0 {
 		p.SetState(127)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserAS {
 			{
 				p.SetState(126)
 				p.Match(SqlParserAS)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
@@ -2299,7 +2331,17 @@ func (p *SqlParser) SelectElement() (localctx ISelectElementContext) {
 
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IExprContext is an interface to support dynamic dispatch.
@@ -2332,15 +2374,20 @@ type IExprContext interface {
 }
 
 type ExprContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyExprContext() *ExprContext {
 	var p = new(ExprContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_expr
 	return p
+}
+
+func InitEmptyExprContext(p *ExprContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_expr
 }
 
 func (*ExprContext) IsExprContext() {}
@@ -2348,7 +2395,7 @@ func (*ExprContext) IsExprContext() {}
 func NewExprContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *ExprContext {
 	var p = new(ExprContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_expr
@@ -2571,10 +2618,8 @@ func (p *SqlParser) Expr() (localctx IExprContext) {
 }
 
 func (p *SqlParser) expr(_p int) (localctx IExprContext) {
-	this := p
-	_ = this
-
 	var _parentctx antlr.ParserRuleContext = p.GetParserRuleContext()
+
 	_parentState := p.GetState()
 	localctx = NewExprContext(p, p.GetParserRuleContext(), _parentState)
 	var _prevctx IExprContext = localctx
@@ -2583,28 +2628,16 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 	p.EnterRecursionRule(localctx, 26, SqlParserRULE_expr, _p)
 	var _la int
 
-	defer func() {
-		p.UnrollRecursionContexts(_parentctx)
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
 	p.SetState(188)
 	p.GetErrorHandler().Sync(p)
-	switch p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 15, p.GetParserRuleContext()) {
+	if p.HasError() {
+		goto errorExit
+	}
+
+	switch p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 15, p.GetParserRuleContext()) {
 	case 1:
 		{
 			p.SetState(133)
@@ -2627,6 +2660,10 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		{
 			p.SetState(136)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(137)
@@ -2635,12 +2672,20 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		{
 			p.SetState(138)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 5:
 		{
 			p.SetState(140)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(141)
@@ -2649,16 +2694,28 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		{
 			p.SetState(142)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 6:
 		{
 			p.SetState(144)
 			p.Match(SqlParserCASE)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(145)
 			p.Match(SqlParserWHEN)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(146)
@@ -2667,6 +2724,10 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		{
 			p.SetState(147)
 			p.Match(SqlParserTHEN)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(148)
@@ -2674,12 +2735,19 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		}
 		p.SetState(156)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		for _la == SqlParserWHEN {
 			{
 				p.SetState(149)
 				p.Match(SqlParserWHEN)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(150)
@@ -2688,6 +2756,10 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 			{
 				p.SetState(151)
 				p.Match(SqlParserTHEN)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(152)
@@ -2696,16 +2768,26 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 
 			p.SetState(158)
 			p.GetErrorHandler().Sync(p)
+			if p.HasError() {
+				goto errorExit
+			}
 			_la = p.GetTokenStream().LA(1)
 		}
 		p.SetState(161)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserELSE {
 			{
 				p.SetState(159)
 				p.Match(SqlParserELSE)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(160)
@@ -2716,12 +2798,20 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		{
 			p.SetState(163)
 			p.Match(SqlParserEND)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 7:
 		{
 			p.SetState(165)
 			p.Match(SqlParserCASE)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(166)
@@ -2730,6 +2820,10 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		{
 			p.SetState(167)
 			p.Match(SqlParserWHEN)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(168)
@@ -2738,6 +2832,10 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		{
 			p.SetState(169)
 			p.Match(SqlParserTHEN)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(170)
@@ -2745,12 +2843,19 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		}
 		p.SetState(178)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		for _la == SqlParserWHEN {
 			{
 				p.SetState(171)
 				p.Match(SqlParserWHEN)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(172)
@@ -2759,6 +2864,10 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 			{
 				p.SetState(173)
 				p.Match(SqlParserTHEN)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(174)
@@ -2767,16 +2876,26 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 
 			p.SetState(180)
 			p.GetErrorHandler().Sync(p)
+			if p.HasError() {
+				goto errorExit
+			}
 			_la = p.GetTokenStream().LA(1)
 		}
 		p.SetState(183)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserELSE {
 			{
 				p.SetState(181)
 				p.Match(SqlParserELSE)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(182)
@@ -2787,20 +2906,35 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 		{
 			p.SetState(185)
 			p.Match(SqlParserEND)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 8:
 		{
 			p.SetState(187)
 			p.Match(SqlParserNULL)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
+	case antlr.ATNInvalidAltNumber:
+		goto errorExit
 	}
 	p.GetParserRuleContext().SetStop(p.GetTokenStream().LT(-1))
 	p.SetState(201)
 	p.GetErrorHandler().Sync(p)
-	_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 17, p.GetParserRuleContext())
-
+	if p.HasError() {
+		goto errorExit
+	}
+	_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 17, p.GetParserRuleContext())
+	if p.HasError() {
+		goto errorExit
+	}
 	for _alt != 2 && _alt != antlr.ATNInvalidAltNumber {
 		if _alt == 1 {
 			if p.GetParseListeners() != nil {
@@ -2809,14 +2943,19 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 			_prevctx = localctx
 			p.SetState(199)
 			p.GetErrorHandler().Sync(p)
-			switch p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 16, p.GetParserRuleContext()) {
+			if p.HasError() {
+				goto errorExit
+			}
+
+			switch p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 16, p.GetParserRuleContext()) {
 			case 1:
 				localctx = NewExprContext(p, _parentctx, _parentState)
 				p.PushNewRecursionContext(localctx, _startState, SqlParserRULE_expr)
 				p.SetState(190)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 8)) {
-					panic(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 8)", ""))
+					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 8)", ""))
+					goto errorExit
 				}
 				{
 					p.SetState(191)
@@ -2840,7 +2979,8 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 				p.SetState(193)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 7)) {
-					panic(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 7)", ""))
+					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 7)", ""))
+					goto errorExit
 				}
 				{
 					p.SetState(194)
@@ -2864,12 +3004,17 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 				p.SetState(196)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 6)) {
-					panic(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 6)", ""))
+					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 6)", ""))
+					goto errorExit
 				}
 
 				{
 					p.SetState(197)
 					p.Match(SqlParserT__5)
+					if p.HasError() {
+						// Recognition error - abort rule
+						goto errorExit
+					}
 				}
 
 				{
@@ -2877,15 +3022,33 @@ func (p *SqlParser) expr(_p int) (localctx IExprContext) {
 					p.expr(7)
 				}
 
+			case antlr.ATNInvalidAltNumber:
+				goto errorExit
 			}
 
 		}
 		p.SetState(203)
 		p.GetErrorHandler().Sync(p)
-		_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 17, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
+		_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 17, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.UnrollRecursionContexts(_parentctx)
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IValueContext is an interface to support dynamic dispatch.
@@ -2905,15 +3068,20 @@ type IValueContext interface {
 }
 
 type ValueContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyValueContext() *ValueContext {
 	var p = new(ValueContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_value
 	return p
+}
+
+func InitEmptyValueContext(p *ValueContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_value
 }
 
 func (*ValueContext) IsValueContext() {}
@@ -2921,7 +3089,7 @@ func (*ValueContext) IsValueContext() {}
 func NewValueContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *ValueContext {
 	var p = new(ValueContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_value
@@ -3010,30 +3178,13 @@ func (s *ValueContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 }
 
 func (p *SqlParser) Value() (localctx IValueContext) {
-	this := p
-	_ = this
-
 	localctx = NewValueContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 28, SqlParserRULE_value)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.SetState(207)
 	p.GetErrorHandler().Sync(p)
+	if p.HasError() {
+		goto errorExit
+	}
 
 	switch p.GetTokenStream().LA(1) {
 	case SqlParserDECIMAL_LITERAL:
@@ -3058,10 +3209,21 @@ func (p *SqlParser) Value() (localctx IValueContext) {
 		}
 
 	default:
-		panic(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		p.SetError(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		goto errorExit
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IFunctionCallContext is an interface to support dynamic dispatch.
@@ -3080,15 +3242,20 @@ type IFunctionCallContext interface {
 }
 
 type FunctionCallContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyFunctionCallContext() *FunctionCallContext {
 	var p = new(FunctionCallContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_functionCall
 	return p
+}
+
+func InitEmptyFunctionCallContext(p *FunctionCallContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_functionCall
 }
 
 func (*FunctionCallContext) IsFunctionCallContext() {}
@@ -3096,7 +3263,7 @@ func (*FunctionCallContext) IsFunctionCallContext() {}
 func NewFunctionCallContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *FunctionCallContext {
 	var p = new(FunctionCallContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_functionCall
@@ -3169,30 +3336,13 @@ func (s *FunctionCallContext) Accept(visitor antlr.ParseTreeVisitor) interface{}
 }
 
 func (p *SqlParser) FunctionCall() (localctx IFunctionCallContext) {
-	this := p
-	_ = this
-
 	localctx = NewFunctionCallContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 30, SqlParserRULE_functionCall)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.SetState(211)
 	p.GetErrorHandler().Sync(p)
+	if p.HasError() {
+		goto errorExit
+	}
 
 	switch p.GetTokenStream().LA(1) {
 	case SqlParserMAX, SqlParserSUM, SqlParserAVG, SqlParserMIN, SqlParserCOUNT:
@@ -3210,10 +3360,21 @@ func (p *SqlParser) FunctionCall() (localctx IFunctionCallContext) {
 		}
 
 	default:
-		panic(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		p.SetError(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		goto errorExit
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IAggregateFunctionContext is an interface to support dynamic dispatch.
@@ -3242,16 +3403,21 @@ type IAggregateFunctionContext interface {
 }
 
 type AggregateFunctionContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser  antlr.Parser
 	starArg antlr.Token
 }
 
 func NewEmptyAggregateFunctionContext() *AggregateFunctionContext {
 	var p = new(AggregateFunctionContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_aggregateFunction
 	return p
+}
+
+func InitEmptyAggregateFunctionContext(p *AggregateFunctionContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_aggregateFunction
 }
 
 func (*AggregateFunctionContext) IsAggregateFunctionContext() {}
@@ -3259,7 +3425,7 @@ func (*AggregateFunctionContext) IsAggregateFunctionContext() {}
 func NewAggregateFunctionContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *AggregateFunctionContext {
 	var p = new(AggregateFunctionContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_aggregateFunction
@@ -3340,31 +3506,15 @@ func (s *AggregateFunctionContext) Accept(visitor antlr.ParseTreeVisitor) interf
 }
 
 func (p *SqlParser) AggregateFunction() (localctx IAggregateFunctionContext) {
-	this := p
-	_ = this
-
 	localctx = NewAggregateFunctionContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 32, SqlParserRULE_aggregateFunction)
 	var _la int
 
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.SetState(225)
 	p.GetErrorHandler().Sync(p)
+	if p.HasError() {
+		goto errorExit
+	}
 
 	switch p.GetTokenStream().LA(1) {
 	case SqlParserMAX, SqlParserSUM, SqlParserAVG, SqlParserMIN:
@@ -3383,6 +3533,10 @@ func (p *SqlParser) AggregateFunction() (localctx IAggregateFunctionContext) {
 		{
 			p.SetState(214)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(215)
@@ -3391,6 +3545,10 @@ func (p *SqlParser) AggregateFunction() (localctx IAggregateFunctionContext) {
 		{
 			p.SetState(216)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case SqlParserCOUNT:
@@ -3398,14 +3556,26 @@ func (p *SqlParser) AggregateFunction() (localctx IAggregateFunctionContext) {
 		{
 			p.SetState(218)
 			p.Match(SqlParserCOUNT)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(219)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		p.SetState(222)
 		p.GetErrorHandler().Sync(p)
-		switch p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 20, p.GetParserRuleContext()) {
+		if p.HasError() {
+			goto errorExit
+		}
+
+		switch p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 20, p.GetParserRuleContext()) {
 		case 1:
 			{
 				p.SetState(220)
@@ -3413,6 +3583,10 @@ func (p *SqlParser) AggregateFunction() (localctx IAggregateFunctionContext) {
 				var _m = p.Match(SqlParserT__0)
 
 				localctx.(*AggregateFunctionContext).starArg = _m
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		case 2:
@@ -3421,17 +3595,34 @@ func (p *SqlParser) AggregateFunction() (localctx IAggregateFunctionContext) {
 				p.FunctionArg()
 			}
 
+		case antlr.ATNInvalidAltNumber:
+			goto errorExit
 		}
 		{
 			p.SetState(224)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	default:
-		panic(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		p.SetError(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		goto errorExit
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ICommonFunctionContext is an interface to support dynamic dispatch.
@@ -3454,15 +3645,20 @@ type ICommonFunctionContext interface {
 }
 
 type CommonFunctionContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyCommonFunctionContext() *CommonFunctionContext {
 	var p = new(CommonFunctionContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_commonFunction
 	return p
+}
+
+func InitEmptyCommonFunctionContext(p *CommonFunctionContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_commonFunction
 }
 
 func (*CommonFunctionContext) IsCommonFunctionContext() {}
@@ -3470,7 +3666,7 @@ func (*CommonFunctionContext) IsCommonFunctionContext() {}
 func NewCommonFunctionContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *CommonFunctionContext {
 	var p = new(CommonFunctionContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_commonFunction
@@ -3571,30 +3767,13 @@ func (s *CommonFunctionContext) Accept(visitor antlr.ParseTreeVisitor) interface
 }
 
 func (p *SqlParser) CommonFunction() (localctx ICommonFunctionContext) {
-	this := p
-	_ = this
-
 	localctx = NewCommonFunctionContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 34, SqlParserRULE_commonFunction)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.SetState(241)
 	p.GetErrorHandler().Sync(p)
+	if p.HasError() {
+		goto errorExit
+	}
 
 	switch p.GetTokenStream().LA(1) {
 	case SqlParserID:
@@ -3606,6 +3785,10 @@ func (p *SqlParser) CommonFunction() (localctx ICommonFunctionContext) {
 		{
 			p.SetState(228)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(229)
@@ -3614,6 +3797,10 @@ func (p *SqlParser) CommonFunction() (localctx ICommonFunctionContext) {
 		{
 			p.SetState(230)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case SqlParserDISTINCT:
@@ -3621,6 +3808,10 @@ func (p *SqlParser) CommonFunction() (localctx ICommonFunctionContext) {
 		{
 			p.SetState(232)
 			p.Match(SqlParserDISTINCT)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(233)
@@ -3632,10 +3823,18 @@ func (p *SqlParser) CommonFunction() (localctx ICommonFunctionContext) {
 		{
 			p.SetState(234)
 			p.Match(SqlParserCAST)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(235)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(236)
@@ -3644,6 +3843,10 @@ func (p *SqlParser) CommonFunction() (localctx ICommonFunctionContext) {
 		{
 			p.SetState(237)
 			p.Match(SqlParserAS)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(238)
@@ -3652,13 +3855,28 @@ func (p *SqlParser) CommonFunction() (localctx ICommonFunctionContext) {
 		{
 			p.SetState(239)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	default:
-		panic(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		p.SetError(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
+		goto errorExit
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IFunctionArgContext is an interface to support dynamic dispatch.
@@ -3677,15 +3895,20 @@ type IFunctionArgContext interface {
 }
 
 type FunctionArgContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyFunctionArgContext() *FunctionArgContext {
 	var p = new(FunctionArgContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_functionArg
 	return p
+}
+
+func InitEmptyFunctionArgContext(p *FunctionArgContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_functionArg
 }
 
 func (*FunctionArgContext) IsFunctionArgContext() {}
@@ -3693,7 +3916,7 @@ func (*FunctionArgContext) IsFunctionArgContext() {}
 func NewFunctionArgContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *FunctionArgContext {
 	var p = new(FunctionArgContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_functionArg
@@ -3775,28 +3998,8 @@ func (s *FunctionArgContext) Accept(visitor antlr.ParseTreeVisitor) interface{} 
 }
 
 func (p *SqlParser) FunctionArg() (localctx IFunctionArgContext) {
-	this := p
-	_ = this
-
 	localctx = NewFunctionArgContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 36, SqlParserRULE_functionArg)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
@@ -3806,13 +4009,22 @@ func (p *SqlParser) FunctionArg() (localctx IFunctionArgContext) {
 	}
 	p.SetState(248)
 	p.GetErrorHandler().Sync(p)
-	_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 23, p.GetParserRuleContext())
-
+	if p.HasError() {
+		goto errorExit
+	}
+	_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 23, p.GetParserRuleContext())
+	if p.HasError() {
+		goto errorExit
+	}
 	for _alt != 2 && _alt != antlr.ATNInvalidAltNumber {
 		if _alt == 1 {
 			{
 				p.SetState(244)
 				p.Match(SqlParserT__1)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(245)
@@ -3822,10 +4034,26 @@ func (p *SqlParser) FunctionArg() (localctx IFunctionArgContext) {
 		}
 		p.SetState(250)
 		p.GetErrorHandler().Sync(p)
-		_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 23, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
+		_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 23, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ITableSourcesContext is an interface to support dynamic dispatch.
@@ -3846,15 +4074,20 @@ type ITableSourcesContext interface {
 }
 
 type TableSourcesContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyTableSourcesContext() *TableSourcesContext {
 	var p = new(TableSourcesContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_tableSources
 	return p
+}
+
+func InitEmptyTableSourcesContext(p *TableSourcesContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_tableSources
 }
 
 func (*TableSourcesContext) IsTableSourcesContext() {}
@@ -3862,7 +4095,7 @@ func (*TableSourcesContext) IsTableSourcesContext() {}
 func NewTableSourcesContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *TableSourcesContext {
 	var p = new(TableSourcesContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_tableSources
@@ -3985,28 +4218,8 @@ func (s *TableSourcesContext) Accept(visitor antlr.ParseTreeVisitor) interface{}
 }
 
 func (p *SqlParser) TableSources() (localctx ITableSourcesContext) {
-	this := p
-	_ = this
-
 	localctx = NewTableSourcesContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 38, SqlParserRULE_tableSources)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
@@ -4017,22 +4230,33 @@ func (p *SqlParser) TableSources() (localctx ITableSourcesContext) {
 	p.SetState(253)
 	p.GetErrorHandler().Sync(p)
 
-	if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 24, p.GetParserRuleContext()) == 1 {
+	if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 24, p.GetParserRuleContext()) == 1 {
 		{
 			p.SetState(252)
 			p.Alias()
 		}
 
+	} else if p.HasError() { // JIM
+		goto errorExit
 	}
 	p.SetState(262)
 	p.GetErrorHandler().Sync(p)
-	_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 26, p.GetParserRuleContext())
-
+	if p.HasError() {
+		goto errorExit
+	}
+	_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 26, p.GetParserRuleContext())
+	if p.HasError() {
+		goto errorExit
+	}
 	for _alt != 2 && _alt != antlr.ATNInvalidAltNumber {
 		if _alt == 1 {
 			{
 				p.SetState(255)
 				p.Match(SqlParserT__1)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(256)
@@ -4041,21 +4265,39 @@ func (p *SqlParser) TableSources() (localctx ITableSourcesContext) {
 			p.SetState(258)
 			p.GetErrorHandler().Sync(p)
 
-			if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 25, p.GetParserRuleContext()) == 1 {
+			if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 25, p.GetParserRuleContext()) == 1 {
 				{
 					p.SetState(257)
 					p.Alias()
 				}
 
+			} else if p.HasError() { // JIM
+				goto errorExit
 			}
 
 		}
 		p.SetState(264)
 		p.GetErrorHandler().Sync(p)
-		_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 26, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
+		_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 26, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ITableSourceContext is an interface to support dynamic dispatch.
@@ -4075,15 +4317,20 @@ type ITableSourceContext interface {
 }
 
 type TableSourceContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyTableSourceContext() *TableSourceContext {
 	var p = new(TableSourceContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_tableSource
 	return p
+}
+
+func InitEmptyTableSourceContext(p *TableSourceContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_tableSource
 }
 
 func (*TableSourceContext) IsTableSourceContext() {}
@@ -4091,7 +4338,7 @@ func (*TableSourceContext) IsTableSourceContext() {}
 func NewTableSourceContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *TableSourceContext {
 	var p = new(TableSourceContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_tableSource
@@ -4168,42 +4415,34 @@ func (s *TableSourceContext) Accept(visitor antlr.ParseTreeVisitor) interface{} 
 }
 
 func (p *SqlParser) TableSource() (localctx ITableSourceContext) {
-	this := p
-	_ = this
-
 	localctx = NewTableSourceContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 40, SqlParserRULE_tableSource)
 	var _la int
 
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.SetState(276)
 	p.GetErrorHandler().Sync(p)
-	switch p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 29, p.GetParserRuleContext()) {
+	if p.HasError() {
+		goto errorExit
+	}
+
+	switch p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 29, p.GetParserRuleContext()) {
 	case 1:
 		p.EnterOuterAlt(localctx, 1)
 		p.SetState(266)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserCOMMENT {
 			{
 				p.SetState(265)
 				p.Match(SqlParserCOMMENT)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
@@ -4216,18 +4455,29 @@ func (p *SqlParser) TableSource() (localctx ITableSourceContext) {
 		p.EnterOuterAlt(localctx, 2)
 		p.SetState(270)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserCOMMENT {
 			{
 				p.SetState(269)
 				p.Match(SqlParserCOMMENT)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
 		{
 			p.SetState(272)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(273)
@@ -4236,11 +4486,27 @@ func (p *SqlParser) TableSource() (localctx ITableSourceContext) {
 		{
 			p.SetState(274)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
+	case antlr.ATNInvalidAltNumber:
+		goto errorExit
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IJoinClauseContext is an interface to support dynamic dispatch.
@@ -4267,15 +4533,20 @@ type IJoinClauseContext interface {
 }
 
 type JoinClauseContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyJoinClauseContext() *JoinClauseContext {
 	var p = new(JoinClauseContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_joinClause
 	return p
+}
+
+func InitEmptyJoinClauseContext(p *JoinClauseContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_joinClause
 }
 
 func (*JoinClauseContext) IsJoinClauseContext() {}
@@ -4283,7 +4554,7 @@ func (*JoinClauseContext) IsJoinClauseContext() {}
 func NewJoinClauseContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *JoinClauseContext {
 	var p = new(JoinClauseContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_joinClause
@@ -4496,36 +4767,22 @@ func (s *JoinClauseContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 }
 
 func (p *SqlParser) JoinClause() (localctx IJoinClauseContext) {
-	this := p
-	_ = this
-
 	localctx = NewJoinClauseContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 42, SqlParserRULE_joinClause)
 	var _la int
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
 
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
 	p.SetState(288)
 	p.GetErrorHandler().Sync(p)
-	_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 31, p.GetParserRuleContext())
-
+	if p.HasError() {
+		goto errorExit
+	}
+	_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 31, p.GetParserRuleContext())
+	if p.HasError() {
+		goto errorExit
+	}
 	for _alt != 2 && _alt != antlr.ATNInvalidAltNumber {
 		if _alt == 1 {
 			{
@@ -4538,6 +4795,9 @@ func (p *SqlParser) JoinClause() (localctx IJoinClauseContext) {
 			}
 			p.SetState(281)
 			p.GetErrorHandler().Sync(p)
+			if p.HasError() {
+				goto errorExit
+			}
 			_la = p.GetTokenStream().LA(1)
 
 			if _la == SqlParserID || _la == SqlParserTEXT_ALIAS {
@@ -4550,6 +4810,10 @@ func (p *SqlParser) JoinClause() (localctx IJoinClauseContext) {
 			{
 				p.SetState(283)
 				p.Match(SqlParserON)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(284)
@@ -4559,10 +4823,26 @@ func (p *SqlParser) JoinClause() (localctx IJoinClauseContext) {
 		}
 		p.SetState(290)
 		p.GetErrorHandler().Sync(p)
-		_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 31, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
+		_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 31, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IWhereClauseContext is an interface to support dynamic dispatch.
@@ -4581,15 +4861,20 @@ type IWhereClauseContext interface {
 }
 
 type WhereClauseContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyWhereClauseContext() *WhereClauseContext {
 	var p = new(WhereClauseContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_whereClause
 	return p
+}
+
+func InitEmptyWhereClauseContext(p *WhereClauseContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_whereClause
 }
 
 func (*WhereClauseContext) IsWhereClauseContext() {}
@@ -4597,7 +4882,7 @@ func (*WhereClauseContext) IsWhereClauseContext() {}
 func NewWhereClauseContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *WhereClauseContext {
 	var p = new(WhereClauseContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_whereClause
@@ -4658,39 +4943,33 @@ func (s *WhereClauseContext) Accept(visitor antlr.ParseTreeVisitor) interface{} 
 }
 
 func (p *SqlParser) WhereClause() (localctx IWhereClauseContext) {
-	this := p
-	_ = this
-
 	localctx = NewWhereClauseContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 44, SqlParserRULE_whereClause)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(291)
 		p.Match(SqlParserWHERE)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	{
 		p.SetState(292)
 		p.logicExpression(0)
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ILogicExpressionContext is an interface to support dynamic dispatch.
@@ -4741,7 +5020,7 @@ type ILogicExpressionContext interface {
 }
 
 type LogicExpressionContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser          antlr.Parser
 	leftBracket     antlr.Token
 	rightBracket    antlr.Token
@@ -4750,9 +5029,14 @@ type LogicExpressionContext struct {
 
 func NewEmptyLogicExpressionContext() *LogicExpressionContext {
 	var p = new(LogicExpressionContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_logicExpression
 	return p
+}
+
+func InitEmptyLogicExpressionContext(p *LogicExpressionContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_logicExpression
 }
 
 func (*LogicExpressionContext) IsLogicExpressionContext() {}
@@ -4760,7 +5044,7 @@ func (*LogicExpressionContext) IsLogicExpressionContext() {}
 func NewLogicExpressionContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *LogicExpressionContext {
 	var p = new(LogicExpressionContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_logicExpression
@@ -4971,10 +5255,8 @@ func (p *SqlParser) LogicExpression() (localctx ILogicExpressionContext) {
 }
 
 func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
-	this := p
-	_ = this
-
 	var _parentctx antlr.ParserRuleContext = p.GetParserRuleContext()
+
 	_parentState := p.GetState()
 	localctx = NewLogicExpressionContext(p, p.GetParserRuleContext(), _parentState)
 	var _prevctx ILogicExpressionContext = localctx
@@ -4983,28 +5265,16 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 	p.EnterRecursionRule(localctx, 46, SqlParserRULE_logicExpression, _p)
 	var _la int
 
-	defer func() {
-		p.UnrollRecursionContexts(_parentctx)
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
 	p.SetState(361)
 	p.GetErrorHandler().Sync(p)
-	switch p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 39, p.GetParserRuleContext()) {
+	if p.HasError() {
+		goto errorExit
+	}
+
+	switch p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 39, p.GetParserRuleContext()) {
 	case 1:
 		{
 			p.SetState(295)
@@ -5026,18 +5296,29 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 		}
 		p.SetState(301)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserNOT {
 			{
 				p.SetState(300)
 				p.Match(SqlParserNOT)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
 		{
 			p.SetState(303)
 			p.Match(SqlParserBETWEEN)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(304)
@@ -5046,6 +5327,10 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 		{
 			p.SetState(305)
 			p.Match(SqlParserAND)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(306)
@@ -5059,22 +5344,37 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 		}
 		p.SetState(310)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserNOT {
 			{
 				p.SetState(309)
 				p.Match(SqlParserNOT)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
 		{
 			p.SetState(312)
 			p.Match(SqlParserIN)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(313)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(314)
@@ -5082,12 +5382,19 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 		}
 		p.SetState(319)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		for _la == SqlParserT__1 {
 			{
 				p.SetState(315)
 				p.Match(SqlParserT__1)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(316)
@@ -5096,11 +5403,18 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 
 			p.SetState(321)
 			p.GetErrorHandler().Sync(p)
+			if p.HasError() {
+				goto errorExit
+			}
 			_la = p.GetTokenStream().LA(1)
 		}
 		{
 			p.SetState(322)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 4:
@@ -5110,22 +5424,37 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 		}
 		p.SetState(326)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserNOT {
 			{
 				p.SetState(325)
 				p.Match(SqlParserNOT)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
 		{
 			p.SetState(328)
 			p.Match(SqlParserIN)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(329)
 			p.Match(SqlParserT__6)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(330)
@@ -5134,6 +5463,10 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 		{
 			p.SetState(331)
 			p.Match(SqlParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 5:
@@ -5143,18 +5476,29 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 		}
 		p.SetState(335)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserNOT {
 			{
 				p.SetState(334)
 				p.Match(SqlParserNOT)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
 		{
 			p.SetState(337)
 			p.Match(SqlParserLIKE)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(338)
@@ -5169,27 +5513,46 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 		{
 			p.SetState(341)
 			p.Match(SqlParserIS)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		p.SetState(343)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserNOT {
 			{
 				p.SetState(342)
 				p.Match(SqlParserNOT)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
 		{
 			p.SetState(345)
 			p.Match(SqlParserNULL)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 7:
 		{
 			p.SetState(347)
 			p.Match(SqlParserEXISTS)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(348)
@@ -5197,6 +5560,10 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 			var _m = p.Match(SqlParserT__6)
 
 			localctx.(*LogicExpressionContext).leftBracket = _m
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(349)
@@ -5208,17 +5575,28 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 			var _m = p.Match(SqlParserT__7)
 
 			localctx.(*LogicExpressionContext).rightBracket = _m
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 8:
 		p.SetState(353)
 		p.GetErrorHandler().Sync(p)
+		if p.HasError() {
+			goto errorExit
+		}
 		_la = p.GetTokenStream().LA(1)
 
 		if _la == SqlParserCOMMENT {
 			{
 				p.SetState(352)
 				p.Match(SqlParserCOMMENT)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
 		}
@@ -5228,6 +5606,10 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 			var _m = p.Match(SqlParserT__6)
 
 			localctx.(*LogicExpressionContext).leftBracket = _m
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(356)
@@ -5239,24 +5621,39 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 			var _m = p.Match(SqlParserT__7)
 
 			localctx.(*LogicExpressionContext).rightBracket = _m
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
 	case 9:
 		{
 			p.SetState(359)
 			p.Match(SqlParserNOT)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(360)
 			p.logicExpression(3)
 		}
 
+	case antlr.ATNInvalidAltNumber:
+		goto errorExit
 	}
 	p.GetParserRuleContext().SetStop(p.GetTokenStream().LT(-1))
 	p.SetState(371)
 	p.GetErrorHandler().Sync(p)
-	_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 41, p.GetParserRuleContext())
-
+	if p.HasError() {
+		goto errorExit
+	}
+	_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 41, p.GetParserRuleContext())
+	if p.HasError() {
+		goto errorExit
+	}
 	for _alt != 2 && _alt != antlr.ATNInvalidAltNumber {
 		if _alt == 1 {
 			if p.GetParseListeners() != nil {
@@ -5265,14 +5662,19 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 			_prevctx = localctx
 			p.SetState(369)
 			p.GetErrorHandler().Sync(p)
-			switch p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 40, p.GetParserRuleContext()) {
+			if p.HasError() {
+				goto errorExit
+			}
+
+			switch p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 40, p.GetParserRuleContext()) {
 			case 1:
 				localctx = NewLogicExpressionContext(p, _parentctx, _parentState)
 				p.PushNewRecursionContext(localctx, _startState, SqlParserRULE_logicExpression)
 				p.SetState(363)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 2)) {
-					panic(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 2)", ""))
+					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 2)", ""))
+					goto errorExit
 				}
 				{
 					p.SetState(364)
@@ -5280,6 +5682,10 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 					var _m = p.Match(SqlParserAND)
 
 					localctx.(*LogicExpressionContext).logicalOperator = _m
+					if p.HasError() {
+						// Recognition error - abort rule
+						goto errorExit
+					}
 				}
 				{
 					p.SetState(365)
@@ -5292,7 +5698,8 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 				p.SetState(366)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 1)) {
-					panic(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 1)", ""))
+					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 1)", ""))
+					goto errorExit
 				}
 				{
 					p.SetState(367)
@@ -5300,21 +5707,43 @@ func (p *SqlParser) logicExpression(_p int) (localctx ILogicExpressionContext) {
 					var _m = p.Match(SqlParserOR)
 
 					localctx.(*LogicExpressionContext).logicalOperator = _m
+					if p.HasError() {
+						// Recognition error - abort rule
+						goto errorExit
+					}
 				}
 				{
 					p.SetState(368)
 					p.logicExpression(2)
 				}
 
+			case antlr.ATNInvalidAltNumber:
+				goto errorExit
 			}
 
 		}
 		p.SetState(373)
 		p.GetErrorHandler().Sync(p)
-		_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 41, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
+		_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 41, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.UnrollRecursionContexts(_parentctx)
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IComparisonOperatorContext is an interface to support dynamic dispatch.
@@ -5328,15 +5757,20 @@ type IComparisonOperatorContext interface {
 }
 
 type ComparisonOperatorContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyComparisonOperatorContext() *ComparisonOperatorContext {
 	var p = new(ComparisonOperatorContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_comparisonOperator
 	return p
+}
+
+func InitEmptyComparisonOperatorContext(p *ComparisonOperatorContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_comparisonOperator
 }
 
 func (*ComparisonOperatorContext) IsComparisonOperatorContext() {}
@@ -5344,7 +5778,7 @@ func (*ComparisonOperatorContext) IsComparisonOperatorContext() {}
 func NewComparisonOperatorContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *ComparisonOperatorContext {
 	var p = new(ComparisonOperatorContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_comparisonOperator
@@ -5384,28 +5818,9 @@ func (s *ComparisonOperatorContext) Accept(visitor antlr.ParseTreeVisitor) inter
 }
 
 func (p *SqlParser) ComparisonOperator() (localctx IComparisonOperatorContext) {
-	this := p
-	_ = this
-
 	localctx = NewComparisonOperatorContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 48, SqlParserRULE_comparisonOperator)
 	var _la int
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
 
 	p.EnterOuterAlt(localctx, 1)
 	{
@@ -5420,7 +5835,17 @@ func (p *SqlParser) ComparisonOperator() (localctx IComparisonOperatorContext) {
 		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IGroupByClauseContext is an interface to support dynamic dispatch.
@@ -5441,15 +5866,20 @@ type IGroupByClauseContext interface {
 }
 
 type GroupByClauseContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyGroupByClauseContext() *GroupByClauseContext {
 	var p = new(GroupByClauseContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_groupByClause
 	return p
+}
+
+func InitEmptyGroupByClauseContext(p *GroupByClauseContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_groupByClause
 }
 
 func (*GroupByClauseContext) IsGroupByClauseContext() {}
@@ -5457,7 +5887,7 @@ func (*GroupByClauseContext) IsGroupByClauseContext() {}
 func NewGroupByClauseContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *GroupByClauseContext {
 	var p = new(GroupByClauseContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_groupByClause
@@ -5547,38 +5977,26 @@ func (s *GroupByClauseContext) Accept(visitor antlr.ParseTreeVisitor) interface{
 }
 
 func (p *SqlParser) GroupByClause() (localctx IGroupByClauseContext) {
-	this := p
-	_ = this
-
 	localctx = NewGroupByClauseContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 50, SqlParserRULE_groupByClause)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(376)
 		p.Match(SqlParserGROUP)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	{
 		p.SetState(377)
 		p.Match(SqlParserBY)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	{
 		p.SetState(378)
@@ -5586,13 +6004,22 @@ func (p *SqlParser) GroupByClause() (localctx IGroupByClauseContext) {
 	}
 	p.SetState(383)
 	p.GetErrorHandler().Sync(p)
-	_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 42, p.GetParserRuleContext())
-
+	if p.HasError() {
+		goto errorExit
+	}
+	_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 42, p.GetParserRuleContext())
+	if p.HasError() {
+		goto errorExit
+	}
 	for _alt != 2 && _alt != antlr.ATNInvalidAltNumber {
 		if _alt == 1 {
 			{
 				p.SetState(379)
 				p.Match(SqlParserT__1)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(380)
@@ -5602,10 +6029,26 @@ func (p *SqlParser) GroupByClause() (localctx IGroupByClauseContext) {
 		}
 		p.SetState(385)
 		p.GetErrorHandler().Sync(p)
-		_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 42, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
+		_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 42, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IGroupByItemContext is an interface to support dynamic dispatch.
@@ -5623,15 +6066,20 @@ type IGroupByItemContext interface {
 }
 
 type GroupByItemContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyGroupByItemContext() *GroupByItemContext {
 	var p = new(GroupByItemContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_groupByItem
 	return p
+}
+
+func InitEmptyGroupByItemContext(p *GroupByItemContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_groupByItem
 }
 
 func (*GroupByItemContext) IsGroupByItemContext() {}
@@ -5639,7 +6087,7 @@ func (*GroupByItemContext) IsGroupByItemContext() {}
 func NewGroupByItemContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *GroupByItemContext {
 	var p = new(GroupByItemContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_groupByItem
@@ -5696,35 +6144,25 @@ func (s *GroupByItemContext) Accept(visitor antlr.ParseTreeVisitor) interface{} 
 }
 
 func (p *SqlParser) GroupByItem() (localctx IGroupByItemContext) {
-	this := p
-	_ = this
-
 	localctx = NewGroupByItemContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 52, SqlParserRULE_groupByItem)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(386)
 		p.expr(0)
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IHavingClauseContext is an interface to support dynamic dispatch.
@@ -5743,15 +6181,20 @@ type IHavingClauseContext interface {
 }
 
 type HavingClauseContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyHavingClauseContext() *HavingClauseContext {
 	var p = new(HavingClauseContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_havingClause
 	return p
+}
+
+func InitEmptyHavingClauseContext(p *HavingClauseContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_havingClause
 }
 
 func (*HavingClauseContext) IsHavingClauseContext() {}
@@ -5759,7 +6202,7 @@ func (*HavingClauseContext) IsHavingClauseContext() {}
 func NewHavingClauseContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *HavingClauseContext {
 	var p = new(HavingClauseContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_havingClause
@@ -5820,39 +6263,33 @@ func (s *HavingClauseContext) Accept(visitor antlr.ParseTreeVisitor) interface{}
 }
 
 func (p *SqlParser) HavingClause() (localctx IHavingClauseContext) {
-	this := p
-	_ = this
-
 	localctx = NewHavingClauseContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 54, SqlParserRULE_havingClause)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(388)
 		p.Match(SqlParserHAVING)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	{
 		p.SetState(389)
 		p.logicExpression(0)
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IOrderByClauseContext is an interface to support dynamic dispatch.
@@ -5873,15 +6310,20 @@ type IOrderByClauseContext interface {
 }
 
 type OrderByClauseContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 }
 
 func NewEmptyOrderByClauseContext() *OrderByClauseContext {
 	var p = new(OrderByClauseContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_orderByClause
 	return p
+}
+
+func InitEmptyOrderByClauseContext(p *OrderByClauseContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_orderByClause
 }
 
 func (*OrderByClauseContext) IsOrderByClauseContext() {}
@@ -5889,7 +6331,7 @@ func (*OrderByClauseContext) IsOrderByClauseContext() {}
 func NewOrderByClauseContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *OrderByClauseContext {
 	var p = new(OrderByClauseContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_orderByClause
@@ -5979,38 +6421,26 @@ func (s *OrderByClauseContext) Accept(visitor antlr.ParseTreeVisitor) interface{
 }
 
 func (p *SqlParser) OrderByClause() (localctx IOrderByClauseContext) {
-	this := p
-	_ = this
-
 	localctx = NewOrderByClauseContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 56, SqlParserRULE_orderByClause)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(391)
 		p.Match(SqlParserORDER)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	{
 		p.SetState(392)
 		p.Match(SqlParserBY)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	{
 		p.SetState(393)
@@ -6018,13 +6448,22 @@ func (p *SqlParser) OrderByClause() (localctx IOrderByClauseContext) {
 	}
 	p.SetState(398)
 	p.GetErrorHandler().Sync(p)
-	_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 43, p.GetParserRuleContext())
-
+	if p.HasError() {
+		goto errorExit
+	}
+	_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 43, p.GetParserRuleContext())
+	if p.HasError() {
+		goto errorExit
+	}
 	for _alt != 2 && _alt != antlr.ATNInvalidAltNumber {
 		if _alt == 1 {
 			{
 				p.SetState(394)
 				p.Match(SqlParserT__1)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 			{
 				p.SetState(395)
@@ -6034,10 +6473,26 @@ func (p *SqlParser) OrderByClause() (localctx IOrderByClauseContext) {
 		}
 		p.SetState(400)
 		p.GetErrorHandler().Sync(p)
-		_alt = p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 43, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
+		_alt = p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 43, p.GetParserRuleContext())
+		if p.HasError() {
+			goto errorExit
+		}
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // IOrderByExpressionContext is an interface to support dynamic dispatch.
@@ -6066,16 +6521,21 @@ type IOrderByExpressionContext interface {
 }
 
 type OrderByExpressionContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 	order  antlr.Token
 }
 
 func NewEmptyOrderByExpressionContext() *OrderByExpressionContext {
 	var p = new(OrderByExpressionContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_orderByExpression
 	return p
+}
+
+func InitEmptyOrderByExpressionContext(p *OrderByExpressionContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_orderByExpression
 }
 
 func (*OrderByExpressionContext) IsOrderByExpressionContext() {}
@@ -6083,7 +6543,7 @@ func (*OrderByExpressionContext) IsOrderByExpressionContext() {}
 func NewOrderByExpressionContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *OrderByExpressionContext {
 	var p = new(OrderByExpressionContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_orderByExpression
@@ -6164,28 +6624,9 @@ func (s *OrderByExpressionContext) Accept(visitor antlr.ParseTreeVisitor) interf
 }
 
 func (p *SqlParser) OrderByExpression() (localctx IOrderByExpressionContext) {
-	this := p
-	_ = this
-
 	localctx = NewOrderByExpressionContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 58, SqlParserRULE_orderByExpression)
 	var _la int
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
 
 	p.EnterOuterAlt(localctx, 1)
 	{
@@ -6195,7 +6636,7 @@ func (p *SqlParser) OrderByExpression() (localctx IOrderByExpressionContext) {
 	p.SetState(403)
 	p.GetErrorHandler().Sync(p)
 
-	if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 44, p.GetParserRuleContext()) == 1 {
+	if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 44, p.GetParserRuleContext()) == 1 {
 		{
 			p.SetState(402)
 
@@ -6215,33 +6656,65 @@ func (p *SqlParser) OrderByExpression() (localctx IOrderByExpressionContext) {
 			}
 		}
 
+	} else if p.HasError() { // JIM
+		goto errorExit
 	}
 	p.SetState(409)
 	p.GetErrorHandler().Sync(p)
 
-	if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 45, p.GetParserRuleContext()) == 1 {
+	if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 45, p.GetParserRuleContext()) == 1 {
 		{
 			p.SetState(405)
 			p.Match(SqlParserNULLS)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(406)
 			p.Match(SqlParserFIRST)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
-	} else if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 45, p.GetParserRuleContext()) == 2 {
+	} else if p.HasError() { // JIM
+		goto errorExit
+	} else if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 45, p.GetParserRuleContext()) == 2 {
 		{
 			p.SetState(407)
 			p.Match(SqlParserNULLS)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(408)
 			p.Match(SqlParserLAST)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 
+	} else if p.HasError() { // JIM
+		goto errorExit
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 // ILimitClauseContext is an interface to support dynamic dispatch.
@@ -6274,7 +6747,7 @@ type ILimitClauseContext interface {
 }
 
 type LimitClauseContext struct {
-	*antlr.BaseParserRuleContext
+	antlr.BaseParserRuleContext
 	parser antlr.Parser
 	offset IDecimalLiteralContext
 	limit  IDecimalLiteralContext
@@ -6282,9 +6755,14 @@ type LimitClauseContext struct {
 
 func NewEmptyLimitClauseContext() *LimitClauseContext {
 	var p = new(LimitClauseContext)
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(nil, -1)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
 	p.RuleIndex = SqlParserRULE_limitClause
 	return p
+}
+
+func InitEmptyLimitClauseContext(p *LimitClauseContext) {
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
+	p.RuleIndex = SqlParserRULE_limitClause
 }
 
 func (*LimitClauseContext) IsLimitClauseContext() {}
@@ -6292,7 +6770,7 @@ func (*LimitClauseContext) IsLimitClauseContext() {}
 func NewLimitClauseContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *LimitClauseContext {
 	var p = new(LimitClauseContext)
 
-	p.BaseParserRuleContext = antlr.NewBaseParserRuleContext(parent, invokingState)
+	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
 
 	p.parser = parser
 	p.RuleIndex = SqlParserRULE_limitClause
@@ -6390,41 +6868,29 @@ func (s *LimitClauseContext) Accept(visitor antlr.ParseTreeVisitor) interface{} 
 }
 
 func (p *SqlParser) LimitClause() (localctx ILimitClauseContext) {
-	this := p
-	_ = this
-
 	localctx = NewLimitClauseContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 60, SqlParserRULE_limitClause)
-
-	defer func() {
-		p.ExitRule()
-	}()
-
-	defer func() {
-		if err := recover(); err != nil {
-			if v, ok := err.(antlr.RecognitionException); ok {
-				localctx.SetException(v)
-				p.GetErrorHandler().ReportError(p, v)
-				p.GetErrorHandler().Recover(p, v)
-			} else {
-				panic(err)
-			}
-		}
-	}()
-
 	p.EnterOuterAlt(localctx, 1)
 	{
 		p.SetState(411)
 		p.Match(SqlParserLIMIT)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
 	}
 	p.SetState(422)
 	p.GetErrorHandler().Sync(p)
-	switch p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 47, p.GetParserRuleContext()) {
+	if p.HasError() {
+		goto errorExit
+	}
+
+	switch p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 47, p.GetParserRuleContext()) {
 	case 1:
 		p.SetState(415)
 		p.GetErrorHandler().Sync(p)
 
-		if p.GetInterpreter().AdaptivePredict(p.GetTokenStream(), 46, p.GetParserRuleContext()) == 1 {
+		if p.GetInterpreter().AdaptivePredict(p.BaseParser, p.GetTokenStream(), 46, p.GetParserRuleContext()) == 1 {
 			{
 				p.SetState(412)
 
@@ -6435,8 +6901,14 @@ func (p *SqlParser) LimitClause() (localctx ILimitClauseContext) {
 			{
 				p.SetState(413)
 				p.Match(SqlParserT__1)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
 			}
 
+		} else if p.HasError() { // JIM
+			goto errorExit
 		}
 		{
 			p.SetState(417)
@@ -6457,6 +6929,10 @@ func (p *SqlParser) LimitClause() (localctx ILimitClauseContext) {
 		{
 			p.SetState(419)
 			p.Match(SqlParserOFFSET)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(420)
@@ -6466,9 +6942,21 @@ func (p *SqlParser) LimitClause() (localctx ILimitClauseContext) {
 			localctx.(*LimitClauseContext).offset = _x
 		}
 
+	case antlr.ATNInvalidAltNumber:
+		goto errorExit
 	}
 
+errorExit:
+	if p.HasError() {
+		v := p.GetError()
+		localctx.SetException(v)
+		p.GetErrorHandler().ReportError(p, v)
+		p.GetErrorHandler().Recover(p, v)
+		p.SetError(nil)
+	}
+	p.ExitRule()
 	return localctx
+	goto errorExit // Trick to prevent compiler error if the label is not used
 }
 
 func (p *SqlParser) Sempred(localctx antlr.RuleContext, ruleIndex, predIndex int) bool {
@@ -6500,9 +6988,6 @@ func (p *SqlParser) Sempred(localctx antlr.RuleContext, ruleIndex, predIndex int
 }
 
 func (p *SqlParser) SelectStatement_Sempred(localctx antlr.RuleContext, predIndex int) bool {
-	this := p
-	_ = this
-
 	switch predIndex {
 	case 0:
 		return p.Precpred(p.GetParserRuleContext(), 1)
@@ -6513,9 +6998,6 @@ func (p *SqlParser) SelectStatement_Sempred(localctx antlr.RuleContext, predInde
 }
 
 func (p *SqlParser) Expr_Sempred(localctx antlr.RuleContext, predIndex int) bool {
-	this := p
-	_ = this
-
 	switch predIndex {
 	case 1:
 		return p.Precpred(p.GetParserRuleContext(), 8)
@@ -6532,9 +7014,6 @@ func (p *SqlParser) Expr_Sempred(localctx antlr.RuleContext, predIndex int) bool
 }
 
 func (p *SqlParser) LogicExpression_Sempred(localctx antlr.RuleContext, predIndex int) bool {
-	this := p
-	_ = this
-
 	switch predIndex {
 	case 4:
 		return p.Precpred(p.GetParserRuleContext(), 2)
